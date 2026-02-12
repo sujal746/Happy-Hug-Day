@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day, Doll!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fff5f7;
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+        .floating-heart {
+            position: absolute;
+            color: #ffcad4;
+            animation: float 6s linear infinite;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 12px 40px rgba(255, 143, 163, 0.1);
+        }
+        .voucher-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+            border: 3px dashed #ffb3c1;
+        }
+        .hug-animation {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .hug-animation:active {
+            transform: scale(0.85);
+        }
+        .hidden-section {
+            display: none;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #e91e63, #ff758c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.05);
+        }
+        .gif-container {
+            filter: drop-shadow(0 15px 25px rgba(255, 182, 193, 0.6));
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <!-- Entrance Screen -->
+    <div id="entrance" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fff5f7]">
+        <div class="text-center p-10 glass rounded-[3rem] animate-pulse max-w-[90%]">
+            <h1 class="text-5xl md:text-7xl font-cursive gradient-text mb-6">Hello, Doll!</h1>
+            <p class="text-pink-600 mb-8 text-lg font-medium">I have a warm, fluffy delivery for you...</p>
+            <button onclick="startCelebration()" class="px-10 py-4 bg-pink-500 text-white rounded-full font-bold shadow-xl hover:bg-pink-600 transition-all transform hover:scale-110 active:scale-95">
+                Open My Gift 🎁
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="hidden-section max-w-4xl mx-auto px-6 py-16">
+        
+        <!-- Hero Section -->
+        <header class="text-center mb-20">
+            <div class="gif-container inline-block relative mb-8">
+                <!-- Using your Raw GitHub link for the GIF -->
+                <img id="mainGif" 
+                     src="https://raw.githubusercontent.com/sujal746/gif/main/0ee3a8d682d7ddfc2e19170b53384e8c.gif" 
+                     alt="Milk and Mocha Hug" 
+                     class="w-56 h-56 md:w-72 md:h-72 rounded-[2.5rem] object-cover border-4 border-white shadow-xl mx-auto"
+                     onerror="handleGifError(this)">
+                
+                <div class="absolute -bottom-4 -right-4 bg-pink-500 text-white p-3 rounded-full shadow-lg border-4 border-white animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </div>
+            </div>
+            
+            <h2 class="text-6xl md:text-8xl font-cursive gradient-text mb-2 leading-tight">Happy Hug Day, <br class="md:hidden"> Shraddha!</h2>
+            <p class="text-2xl font-cursive text-pink-600 mb-6 italic">I love you always and forever</p>
+            <p class="text-xl text-pink-500 mt-4 font-bold tracking-widest uppercase">My Precious Doll</p>
+        </header>
+
+        <!-- Interactive Hug Button -->
+        <section class="glass rounded-[3rem] p-10 md:p-16 text-center mb-16 transition-all hover:shadow-2xl">
+            <h3 class="text-3xl font-bold text-pink-700 mb-8">Ready for your Squeeze?</h3>
+            <div class="relative inline-block">
+                <button id="hugBtn" onclick="sendHug()" class="hug-animation w-40 h-40 md:w-56 md:h-56 bg-gradient-to-br from-pink-400 to-pink-500 rounded-full flex items-center justify-center text-white text-6xl md:text-8xl shadow-2xl hover:brightness-110 cursor-pointer border-8 border-white">
+                    🤗
+                </button>
+                <div class="absolute -top-6 -left-6 text-4xl animate-bounce">✨</div>
+                <div class="absolute -bottom-6 -right-6 text-4xl animate-bounce delay-150">💖</div>
+            </div>
+            <p id="hugMessage" class="mt-10 text-2xl font-bold text-pink-600 min-h-[1.5em]">Click the button to receive love!</p>
+            <div class="mt-6 flex flex-col items-center">
+                <div class="bg-pink-50 px-6 py-2 rounded-full border border-pink-100">
+                    <p id="hugCountDisplay" class="text-pink-600 font-bold">Hugs felt by you: <span id="count" class="text-2xl">0</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thematic Content & Voucher -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+            <div class="glass p-10 rounded-[2.5rem] border-pink-200">
+                <h4 class="text-3xl font-cursive text-pink-600 mb-6 text-center">Why You're My "Doll"</h4>
+                <ul class="space-y-5 text-lg">
+                    <li class="flex items-center gap-4">
+                        <span class="bg-pink-500 text-white w-8 h-8 flex items-center justify-center rounded-full text-sm">❤</span>
+                        <span class="font-medium">You're more precious than any gem.</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="bg-pink-500 text-white w-8 h-8 flex items-center justify-center rounded-full text-sm">❤</span>
+                        <span class="font-medium">Your smile is my favorite masterpiece.</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <span class="bg-pink-500 text-white w-8 h-8 flex items-center justify-center rounded-full text-sm">❤</span>
+                        <span class="font-medium">You bring magic into my everyday life.</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="voucher-card p-8 rounded-3xl relative overflow-hidden flex flex-col items-center justify-center text-center shadow-lg">
+                <div class="absolute top-2 left-2 text-pink-200 text-xs font-bold uppercase tracking-widest">Official Love Pass</div>
+                <h4 class="text-3xl font-cursive text-pink-600 mb-4 mt-2">Hug Day Special Voucher</h4>
+                <div class="w-full h-px bg-pink-100 my-4"></div>
+                <p class="text-gray-700 italic mb-4 leading-relaxed">
+                    "This pass entitles the holder, <strong>Shraddha (My Doll)</strong>, to unlimited warmth, comfort, and safety."
+                </p>
+                <div class="bg-pink-500 text-white px-4 py-2 rounded-lg font-bold text-sm mb-4 transform -rotate-2">
+                    LIFETIME HUG VOUCHER
+                </div>
+                <p class="text-pink-600 font-bold text-lg">
+                    You can ask for a hug ANYTIME, anywhere, and for any reason. 
+                </p>
+                <p class="text-[10px] text-pink-300 mt-4 uppercase tracking-tighter">No Expiry • Guaranteed Warmth • Infinite Love</p>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section class="glass p-12 rounded-[4rem] mb-20 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-pink-50 rounded-full opacity-30"></div>
+            <h3 class="text-4xl font-cursive text-pink-600 mb-8 border-b-4 border-pink-100 pb-2 inline-block">Dearest Doll...</h3>
+            <div class="space-y-6 text-xl leading-relaxed text-gray-800">
+                <p>There is a special kind of magic in your hugs. It's the way I can feel your heart beating against mine, and suddenly, the whole world feels quiet and safe.</p>
+                <p>On this <strong>Hug Day 2026</strong>, I wanted to create this little corner of the internet just for you, to remind you that even when we are apart, I am holding you in my thoughts.</p>
+                <p>Thank you for being my Shraddha, my life partner, and my best friend. Keep that voucher safe—you're going to need it today!</p>
+                <p class="font-cursive text-5xl text-pink-500 pt-6 animate-pulse">I love you so much!</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-16">
+            <div class="flex justify-center gap-6 mb-6">
+                <span class="text-3xl">🧸</span>
+                <span class="text-3xl">💝</span>
+                <span class="text-3xl">🎀</span>
+            </div>
+            <p class="text-pink-400 font-bold uppercase tracking-widest text-xs">A special gift for Shraddha | Hug Day 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- Overlay for Big Hug -->
+    <div id="hugOverlay" class="fixed inset-0 z-[60] bg-pink-500 bg-opacity-95 flex items-center justify-center hidden opacity-0 transition-opacity duration-500">
+        <div class="text-center text-white p-12 max-w-lg">
+            <div class="text-[10rem] mb-8 animate-bounce">🤗</div>
+            <h2 class="text-6xl font-cursive mb-6">BIG SQUEEZE!</h2>
+            <p class="text-2xl font-light mb-10">Sending you all my warmth and love across the screen, my Doll.</p>
+            <button onclick="closeHug()" class="px-12 py-4 border-4 border-white rounded-full text-xl font-bold hover:bg-white hover:text-pink-500 transition-all transform hover:scale-105 active:scale-95">
+                I Feel It! ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let hugCount = 0;
+
+        // Backup GIF URLs in case yours fails
+        const fallbackGifs = [
+            "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJrZ2ZxeGZ6Z3ZxdnZ6eGZ6Z3ZxdnZ6eGZ6Z3ZxdnZ6eGZ6Z3ZxdnZ6ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kZzH739h6A6Uv9yL6M/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDNzZTZ6Zm9oOHVyb2Nlbmh3ZnpueXFqYnI1bm9uNWR5bHpwNXBwZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Vz58J8shFW6BvqnYTm/giphy.gif"
+        ];
+        let fallbackIndex = 0;
+
+        function handleGifError(img) {
+            if (fallbackIndex < fallbackGifs.length) {
+                img.src = fallbackGifs[fallbackIndex];
+                fallbackIndex++;
+            } else {
+                img.style.display = 'none';
+                const parent = img.parentElement;
+                const emoji = document.createElement('div');
+                emoji.className = "w-56 h-56 md:w-72 md:h-72 flex items-center justify-center text-9xl bg-pink-100 rounded-[2.5rem] border-4 border-white mx-auto shadow-xl";
+                emoji.innerText = "🧸";
+                parent.prepend(emoji);
+            }
+        }
+
+        function startCelebration() {
+            const entrance = document.getElementById('entrance');
+            const main = document.getElementById('mainContent');
+            
+            entrance.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            entrance.style.opacity = '0';
+            entrance.style.transform = 'translateY(-100%)';
+            
+            setTimeout(() => {
+                entrance.classList.add('hidden-section');
+                main.classList.remove('hidden-section');
+                createHearts();
+            }, 800);
+        }
+
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            const heartTypes = ['❤️', '💖', '💗', '💓', '💕', '🧸', '🌸'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.opacity = '0.7';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 400);
+        }
+
+        function sendHug() {
+            const msg = document.getElementById('hugMessage');
+            const overlay = document.getElementById('hugOverlay');
+            const countDisplay = document.getElementById('count');
+            
+            hugCount++;
+            countDisplay.innerText = hugCount;
+
+            const messages = [
+                "A tight squeeze for my Doll! ❤️",
+                "Can you feel the warmth? 🤗",
+                "Voucher status: ACTIVATED! ✨",
+                "Sending 1000% love your way!",
+                "Wrapped in my arms forever... 💍",
+                "The warmest hug for my Shraddha!",
+                "You're my favorite place to be! 🏠",
+                "Holding you tight in my heart! 💓"
+            ];
+            
+            msg.style.opacity = '0';
+            setTimeout(() => {
+                msg.innerText = messages[Math.floor(Math.random() * messages.length)];
+                msg.style.opacity = '1';
+                msg.style.transition = 'opacity 0.3s ease';
+            }, 150);
+            
+            if (Math.random() > 0.8 || hugCount === 1) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.style.opacity = '1', 50);
+            }
+        }
+
+        function closeHug() {
+            const overlay = document.getElementById('hugOverlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.classList.add('hidden'), 500);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.92) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'fixed pointer-events-none text-pink-400 z-[100]';
+                sparkle.innerHTML = ['✨', '🌸', '💖'][Math.floor(Math.random()*3)];
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.transition = 'all 1.2s cubic-bezier(0.1, 0.7, 1.0, 0.1)';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.style.opacity = '0';
+                    sparkle.style.transform = `translate(${(Math.random()-0.5)*100}px, -100px) rotate(360deg) scale(2)`;
+                }, 20);
+                
+                setTimeout(() => sparkle.remove(), 1200);
+            }
+        });
+    </script>
+</body>
+</html>
